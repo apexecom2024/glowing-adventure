@@ -1,0 +1,15 @@
+# Eburon Hub Robots.txt
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://hub.eburon.ai/sitemap.xml
+
+# Disallow sensitive routes
+Disallow: /api/
+Disallow: /_next/
+Disallow: /admin/
+
+# Allow crawling of public pages
+Allow: /suna/
+

@@ -1,0 +1,68 @@
+# Eburon Hub
+
+## The Open-Source Operating System for Running Autonomous Companies
+
+The best results come from maximum entropy and openness. Give a language model full context — every file, every secret, every integration, every piece of institutional knowledge — and let it run free. For that to work, it needs a proper machine: a real computer running 24/7 where all the context is stored, all the secrets live, all the work accumulates, and all the other agents operate alongside it.
+
+An Eburon Hub *is* a company. One shared machine where every agent sees the same filesystem, the same databases, the same credentials, the same history. Context isn't siloed per tool or per session — it's shared across the entire system, compounding over time. When your support agent resolves a ticket, your product agent already knows. When your finance agent reconciles an invoice, the context is there for everyone.
+
+The reason this works is that coding agents — agents that operate inside a real computer with bash, a filesystem, and the full power of a Linux machine — are the optimal harness for all knowledge work, not just software engineering. They can write scripts, call APIs, manipulate files, browse the web, run databases, parse documents, generate reports, manage infrastructure — anything a human can do at a terminal. Pair that with agent skills, persistent memory, triggers, and orchestration, and you can build complete agents for sales, finance, operations, legal, recruiting, customer support, and every other function a company needs.
+
+We are building Eburon Hub as our own internal operating system at [Eburon AI](https://hub.eburon.ai) to run our own companies and products. Every agent, skill, and workflow we ship is something we use ourselves — battle-tested against real workloads, not demos.
+
+**What you get:** A cloud computer where AI agents do the actual work of running a company. Full Linux Ubuntu sandbox, persistent memory, 60+ skills, 3,000+ integrations, cron/webhook triggers, multi-channel access. Agents work 24/7 — code, APIs, documents, spreadsheets, infrastructure — whether you're there or not. Everything is Linux, bash, files. The agent runtime is [OpenCode](https://github.com/anomalyco/opencode).
+
+## Quick Start
+
+Run locally on your laptop or on a VPS/server — the installer handles both.
+
+```bash
+curl -fsSL https://hub.eburon.ai/install | bash
+```
+
+The installer will ask where you're running:
+
+1. **Local machine** (laptop/desktop) — binds to `localhost`
+2. **VPS / Server** — binds to `0.0.0.0`, accessible over the network
+
+Eburon Hub works best when it can run 24/7 — even when your laptop is closed. We recommend a server or VPS: [Eburon AI Cloud](https://hub.eburon.ai/) (managed), your own server, or a VPS from [Hetzner](https://hetzner.com/) or [JustAVPS](https://justavps.com/).
+
+On any server, just SSH in and run the same install command:
+
+```bash
+# SSH into your server, then run the same install:
+curl -fsSL https://hub.eburon.ai/install | bash
+```
+
+After install, manage everything with the `eburon` CLI:
+
+```bash
+eburon start       Start all services
+eburon stop        Stop all services
+eburon restart     Restart all services
+eburon logs        Tail logs
+eburon status      Show service status
+eburon update      Pull latest images and restart
+eburon reset       Wipe local data and start fresh
+eburon uninstall   Remove Eburon Hub completely
+```
+
+## DEV Commands
+
+- `curl -fsSL http://localhost:3000/install | bash`
+- `pnpm dev` — start frontend + API in dev mode
+- `pnpm dev:web` — start web app only
+- `pnpm dev:frontend` — alias for `pnpm dev:web`
+- `pnpm dev:api` — start API only
+- `pnpm dev:mobile` — start mobile app (Expo dev server)
+- `pnpm dev:core` — start core runtime with dev bind mounts (hot reload, from `core/`)
+- `pnpm dev:core:build` — rebuild and start the core runtime
+- `pnpm dev:sandbox` — alias for `pnpm dev:core`
+- `pnpm dev:sandbox:build` — alias for `pnpm dev:core:build`
+- `pnpm build` — build all packages (`pnpm -r run build`)
+- `pnpm nuke` — tear down local Docker environment
+- `pnpm nuke:start` — nuke + restart fresh
+
+## License
+
+See [LICENSE](LICENSE) for details.
